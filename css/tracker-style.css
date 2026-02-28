@@ -1,0 +1,379 @@
+/* Tracker Business Discovery Assessment - Custom Styling */
+
+/* Tracker Color Palette */
+:root {
+    --tracker-blue: #1e40af;
+    --tracker-navy: #1e3a8a;
+    --tracker-green: #10b981;
+    --tracker-orange: #f59e0b;
+    --tracker-red: #ef4444;
+    --tracker-gray: #374151;
+    --tracker-light-gray: #f8fafc;
+    --tracker-border: #e5e7eb;
+}
+
+/* Global Styles */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.6;
+}
+
+/* Custom Animation Classes */
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.slide-up {
+    animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+}
+
+/* Assessment Section Enhancements */
+.assessment-section {
+    border-left: 4px solid var(--tracker-border);
+    padding-left: 1.5rem;
+    transition: border-color 0.3s ease;
+}
+
+.assessment-section.active {
+    border-left-color: var(--tracker-blue);
+}
+
+.assessment-section h2 {
+    position: relative;
+}
+
+.assessment-section h2::before {
+    content: '';
+    position: absolute;
+    left: -1.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 8px;
+    background: var(--tracker-border);
+    border-radius: 50%;
+    transition: background-color 0.3s ease;
+}
+
+.assessment-section.active h2::before {
+    background: var(--tracker-blue);
+}
+
+/* Interactive Elements */
+input[type="radio"]:checked + label,
+input[type="checkbox"]:checked + label {
+    font-weight: 500;
+    color: var(--tracker-gray);
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+}
+
+input[type="radio"]:checked,
+input[type="checkbox"]:checked {
+    accent-color: var(--tracker-blue);
+}
+
+select:focus,
+input:focus {
+    border-color: var(--tracker-blue);
+    ring: 2px;
+    ring-color: var(--tracker-blue);
+    ring-opacity: 0.1;
+}
+
+/* Progress Enhancements */
+#progressBar {
+    box-shadow: 0 2px 4px rgba(30, 64, 175, 0.3);
+}
+
+/* Workflow Categories */
+.workflow-category {
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    background: var(--tracker-light-gray);
+    border: 1px solid var(--tracker-border);
+    transition: all 0.3s ease;
+}
+
+.workflow-category:hover {
+    background: #f1f5f9;
+    border-color: var(--tracker-blue);
+}
+
+/* Fit Score Chart Container */
+.fit-score-container {
+    position: relative;
+    height: 200px;
+    margin: 1rem 0;
+}
+
+/* Button Enhancements */
+button {
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* Tracker-specific Button Styling */
+#generateReport {
+    background: linear-gradient(135deg, var(--tracker-blue), var(--tracker-navy));
+}
+
+#generateReport:hover {
+    background: linear-gradient(135deg, var(--tracker-navy), #1e40af);
+}
+
+#saveAssessment {
+    background: linear-gradient(135deg, var(--tracker-green), #059669);
+}
+
+#saveAssessment:hover {
+    background: linear-gradient(135deg, #059669, var(--tracker-green));
+}
+
+#contactTracker {
+    background: linear-gradient(135deg, var(--tracker-orange), #d97706);
+}
+
+#contactTracker:hover {
+    background: linear-gradient(135deg, #d97706, var(--tracker-orange));
+}
+
+/* Modal Enhancements */
+#reportModal .bg-white {
+    animation: modalSlideUp 0.3s ease-out;
+}
+
+@keyframes modalSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Insights Section */
+#quickInsights .insight-item {
+    padding: 0.75rem;
+    background: #fef3c7;
+    border-left: 4px solid var(--tracker-orange);
+    border-radius: 0.375rem;
+    margin-bottom: 0.5rem;
+}
+
+#quickInsights .insight-item.positive {
+    background: #d1fae5;
+    border-left-color: var(--tracker-green);
+}
+
+#quickInsights .insight-item.warning {
+    background: #fef2f2;
+    border-left-color: var(--tracker-red);
+}
+
+#quickInsights .insight-item.tracker-fit {
+    background: #dbeafe;
+    border-left-color: var(--tracker-blue);
+}
+
+/* Fit Score Labels */
+.fit-score-excellent {
+    background: linear-gradient(135deg, var(--tracker-green), #059669);
+    color: white;
+}
+
+.fit-score-good {
+    background: linear-gradient(135deg, var(--tracker-blue), var(--tracker-navy));
+    color: white;
+}
+
+.fit-score-fair {
+    background: linear-gradient(135deg, var(--tracker-orange), #d97706);
+    color: white;
+}
+
+.fit-score-poor {
+    background: linear-gradient(135deg, var(--tracker-red), #dc2626);
+    color: white;
+}
+
+/* Qualification Status Indicators */
+.qualification-high {
+    background: var(--tracker-green);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.qualification-medium {
+    background: var(--tracker-blue);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.qualification-low {
+    background: var(--tracker-orange);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.qualification-none {
+    background: var(--tracker-red);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+    
+    .assessment-section {
+        border-left: none;
+        border-top: 4px solid var(--tracker-border);
+        padding-left: 0;
+        padding-top: 1rem;
+    }
+    
+    .assessment-section h2::before {
+        display: none;
+    }
+    
+    #reportModal .bg-white {
+        margin: 1rem;
+        max-height: calc(100vh - 2rem);
+    }
+}
+
+/* Print Styles */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    
+    body {
+        background: white;
+        color: black;
+    }
+    
+    .bg-gradient-to-r {
+        background: var(--tracker-blue) !important;
+        -webkit-print-color-adjust: exact;
+        color-adjust: exact;
+    }
+}
+
+/* Loading States */
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+    position: relative;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--tracker-border);
+    border-top: 2px solid var(--tracker-blue);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Success/Error States */
+.success-state {
+    border-color: var(--tracker-green);
+    background-color: #ecfdf5;
+}
+
+.error-state {
+    border-color: var(--tracker-red);
+    background-color: #fef2f2;
+}
+
+/* Tracker Branding Elements */
+.tracker-badge {
+    display: inline-flex;
+    align-items: center;
+    background: linear-gradient(135deg, var(--tracker-blue), var(--tracker-navy));
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+}
+
+.tracker-highlight {
+    background: linear-gradient(135deg, rgba(30, 64, 175, 0.1), rgba(16, 185, 129, 0.1));
+    border-left: 4px solid var(--tracker-blue);
+    padding: 1rem;
+    border-radius: 0.375rem;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--tracker-light-gray);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--tracker-blue);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--tracker-navy);
+}

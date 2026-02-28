@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tracker - Business Workflow Discovery Assessment</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="css/tracker-style.css">
+    
+    <!-- Custom Tracker Color Scheme -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'tracker-blue': '#1e40af',
+                        'tracker-navy': '#1e3a8a',
+                        'tracker-green': '#10b981',
+                        'tracker-orange': '#f59e0b',
+                        'tracker-red': '#ef4444',
+                        'tracker-gray': '#374151'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-tracker-navy to-tracker-blue text-white py-6 shadow-lg">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-3xl font-bold">
+                        <i class="fas fa-chart-line mr-3 text-tracker-green"></i>
+                        Tracker Business Discovery Assessment
+                    </h1>
+                    <p class="text-blue-100 mt-1">Discover how Tracker can optimize your garment decoration workflow</p>
+                </div>
+                <div class="flex items-center">
+                    <div class="text-right mr-4">
+                        <p class="text-blue-100 text-sm">Powered by</p>
+                        <p class="text-white font-bold text-lg">Tracker</p>
+                    </div>
+                    <div class="bg-white bg-opacity-20 p-2 rounded-lg">
+                        <i class="fas fa-industry text-2xl text-tracker-green"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Progress Bar -->
+    <div class="bg-white shadow-sm py-4">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between mb-2">
+                <span class="text-sm font-medium text-tracker-gray">Discovery Progress</span>
+                <span id="progressPercent" class="text-sm font-medium text-tracker-blue">0%</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-3">
+                <div id="progressBar" class="bg-gradient-to-r from-tracker-blue to-tracker-green h-3 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container mx-auto px-4 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- Assessment Form -->
+            <div class="lg:col-span-2">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <form id="trackerAssessmentForm">
+                        
+                        <!-- Business Information Section -->
+                        <section class="assessment-section mb-8" data-section="business">
+                            <h2 class="text-2xl font-semibold mb-6 text-tracker-gray border-b border-gray-200 pb-2">
+                                <i class="fas fa-building text-tracker-blue mr-2"></i>
+                                Business Information
+                            </h2>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="companyName" class="block text-sm font-medium text-gray-700 mb-2">Business Name *</label>
+                                    <input type="text" id="companyName" name="companyName" required 
+                                           class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tracker-blue">
+                                </div>
+                                
+                                <div>
+                                    <label for="businessType" class="block text-sm font-medium text-gray-700 mb-2">Primary Service Focus *</label>
+                                    <select id="businessType" name="businessType" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tracker-blue">
+                                        <option value="">Select Service Type</option>
+                                        <option value="screenprinting">Screen Printing</option>
+                                        <option value="embroidery">Embroidery (B2B Focus)</option>
+                                        <option value="dtf">Direct-to-Film (DTF)</option>
+                                        <option value="mixed_services">Multi-Service (Screen + Embroidery + DTF)</option>
+                                        <option value="vinyl">Vinyl Cutting</option>
+                                        <option value="sublimation">Sublimation</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label for="monthlyVolume" class="block text-sm font-medium text-gray-700 mb-2">Monthly Order Volume</label>
+                                    <select id="monthlyVolume" name="monthlyVolume" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tracker-blue">
+                                        <option value="">Select Volume Range</option>
+                                        <option value="1-50">1-50 orders/month</option>
+                                        <option value="51-150">51-150 orders/month</option>
+                                        <option value="151-300">151-300 orders/month</option>
+                                        <option value="301-500">301-500 orders/month</option>
+                                        <option value="501-1000">501-1000 orders/month</option>
+                                        <option value="1000+">1000+ orders/month</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label for="employeeCount" class="block text-sm font-medium text-gray-700 mb-2">Number of Employees</label>
+                                    <select id="employeeCount" name="employeeCount" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tracker-blue">
+                                        <option value="">Select Size</option>
+                                        <option value="1-2">1-2 employees</option>
+                                        <option value="3-5">3-5 employees</option>
+                                        <option value="6-10">6-10 employees</option>
+                                        <option value="11-20">11-20 employees</option>
+                                        <option value="21-50">21-50 employees</option>
+                                        <option value="50+">50+ employees</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <!-- Contact Information -->
+                            <div class="mt-8 pt-6 border-t border-gray-200">
+                                <h3 class="text-lg font-medium text-tracker-gray mb-4">
+                                    <i class="fas fa-user-tie text-tracker-blue mr-2"></i>
+                                    Primary Contact Information
+                                </h3>
+                                
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                    <div>
+                                        <label for="contactName" class="block text-sm font-medium text-gray-700 mb-2">Contact Name *</label>
+                                        <input type="text" id="contactName" name="contactName" required 
+                                               class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tracker-blue"
+                                               placeholder="Full Name">
+                                    </div>
+                                    
+                                    <div>
+                                        <label for="contactEmail" class="block text-sm font-medium text-gray-700 mb-2">Email Address *</label>
+                                        <input type="email" id="contactEmail" name="contactEmail" required 
+                                               class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tracker-blue"
+                                               placeholder="email@company.com">
+                                    </div>
+                                    
+                                    <div>
+                                        <label for="contactPhone" class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+                                        <input type="tel" id="contactPhone" name="contactPhone" 
+                                               class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tracker-blue"
+                                               placeholder="(555) 123-4567">
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Order Intake & Management -->
+                        <section class="assessment-section mb-8" data-section="orders">
+                            <h2 class="text-2xl font-semibold mb-6 text-tracker-gray border-b border-gray-200 pb-2">
+                                <i class="fas fa-clipboard-list text-tracker-green mr-2"></i>
+                                Order Intake & Management
+                            </h2>
+                            
+                            <div class="space-y-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-3">How do you currently receive and process new orders?</label>
+                                    <div class="space-y-2">
+                                        <label class="flex items-center">
+                                            <input type="checkbox" name="orderIntake" value="phone" class="mr-2 accent-tracker-blue">
+                                            Phone calls
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="checkbox" name="orderIntake" value="email" class="mr-2 accent-tracker-blue">
+                                            Email
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="checkbox" name="orderIntake" value="walk-in" class="mr-2 accent-tracker-blue">
+                                            Walk-in customers
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="checkbox" name="orderIntake" value="online-form" class="mr-2 accent-tracker-blue">
+                                            Online order forms
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="checkbox" name="orderIntake" value="sales-rep" class="mr-2 accent-tracker-blue">
+                                            Sales representatives
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-3">What system do you use to track orders?</label>
+                                    <div class="space-y-2">
+                                        <label class="flex items-center">
+                                            <input type="radio" name="orderTracking" value="spreadsheet" class="mr-2 accent-tracker-blue">
+                                            Spreadsheets (Excel, Google Sheets)
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="radio" name="orderTracking" value="paper" class="mr-2 accent-tracker-blue">
+                                            Paper-based system
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="radio" name="orderTracking" value="basic-software" class="mr-2 accent-tracker-blue">
+                                            Basic order management software
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="radio" name="orderTracking" value="industry-software" class="mr-2 accent-tracker-blue">
+                                            Garment decoration industry software
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="radio" name="orderTracking" value="custom-system" class="mr-2 accent-tracker-blue">
+                                            Custom-built system
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-3">What are your biggest challenges with order management? (Select all that apply)</label>
+                                    <div class="space-y-2">
+                                        <label class="flex items-center">
+                                            <input type="checkbox" name="orderChallenges" value="lost-orders" class="mr-2 accent-tracker-red">
+                                            Lost or forgotten orders
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="checkbox" name="orderChallenges" value="duplicate-entry" class="mr-2 accent-tracker-red">
+                                            Duplicate data entry
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="checkbox" name="orderChallenges" value="status-tracking" class="mr-2 accent-tracker-red">
+                                            Difficulty tracking order status
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="checkbox" name="orderChallenges" value="customer-communication" class="mr-2 accent-tracker-red">
+                                            Keeping customers updated
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="checkbox" name="orderChallenges" value="rush-orders" class="mr-2 accent-tracker-red">
+                                            Managing rush orders
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Products & Inventory Management -->
+                        <section class="assessment-section mb-8" data-section="inventory">
+                            <h2 class="text-2xl font-semibold mb-6 text-tracker-gray border-b border-gray-200 pb-2">
+                                <i class="fas fa-boxes text-tracker-orange mr-2"></i>
+                                Products & Inventory Management
+                            </h2>
+                            
+                            <div class="space-y-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-3">How do you manage base garment inventory?</label>
+                                    <div class="space-y-2">
+                                        <label class="flex items-center">
+                                            <input type="radio" name="inventoryMethod" value="manual-count" class="mr-2 accent-tracker-blue">
+                                            Manual counting/visual inspection
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="radio" name="inventoryMethod" value="spreadsheet" class="mr-2 accent-tracker-blue">
+                                            Spreadsheet tracking
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="radio" name="inventoryMethod" value="basic-software" class="mr-2 accent-tracker-blue">
+                                            Basic inventory software
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="radio" name="inventoryMethod" value="integrated-system" class="mr-2 accent-tracker-blue">
+                                            Integrated with order management
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="radio" name="inventoryMethod" value="no-tracking" class="mr-2 accent-tracker-blue">
+                                            No formal tracking system
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-3">What inventory challenges do you face? (Select all that apply)</label>
+                                    <div class="space-y-2">
+                                        <label class="flex items-center">
+                                            <input type="checkbox" name="inventoryChallenges" value="stockouts" class="mr-2 accent-tracker-red">
+                                            Frequent stockouts
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="checkbox" name="inventoryChallenges" value="overstock" class="mr-2 accent-tracker-red">
+                                            Overstocking certain items
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="checkbox" name="inventoryChallenges" value="inaccurate-counts" class="mr-2 accent-tracker-red">
+                                            Inaccurate inventory counts
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="checkbox" name="inventoryChallenges" value="reorder-timing" class="mr-2 accent-tracker-red">
+                                            Knowing when to reorder
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="checkbox" name="inventoryChallenges" value="multiple-locations" class="mr-2 accent-tracker-red">
+                                            Tracking across multiple locations
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Production Workflow & Scheduling -->
+                        <section class="assessment-section mb-8" data-section="production">
+                            <h2 class="text-2xl font-semibold mb-6 text-tracker-gray border-b border-gray-200 pb-2">
+                                <i class="fas fa-cogs text-tracker-green mr-2"></i>
+                                Production Workflow & Scheduling
+                            </h2>
+                            
+                            <div class="space-y-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-3">How do you currently schedule production jobs?</label>
+                                    <div class="space-y-2">
+                                        <label class="flex items-center">
+                                            <input type="radio" name="productionScheduling" value="whiteboard" class="mr-2 accent-tracker-blue">
+                                            Whiteboard or wall calendar
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="radio" name="productionScheduling" value="spreadsheet" class="mr-2 accent-tracker-blue">
+                                            Spreadsheet-based scheduling
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="radio" name="productionScheduling" value="basic-software" class="mr-2 accent-tracker-blue">
+                                            Basic scheduling software
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="radio" name="productionScheduling" value="integrated-system" class="mr-2 accent-tracker-blue">
+                                            Integrated production management system
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="radio" name="productionScheduling" value="no-formal-system" class="mr-2 accent-tracker-blue">
+                                            No formal scheduling system
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-3">How do you track artwork and logos for jobs?</label>
+                                    <div class="space-y-2">
+                                        <label class="flex items-center">
+                                            <input type="radio" name="artworkManagement" value="folders" class="mr-2 accent-tracker-blue">
+                                            Physical folders/filing system
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="radio" name="artworkManagement" value="computer-folders" class="mr-2 accent-tracker-blue">
+                                            Computer folders (local storage)
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="radio" name="artworkManagement" value="cloud-storage" class="mr-2 accent-tracker-blue">
+                                            Cloud storage (Dropbox, Google Drive)
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="radio" name="artworkManagement" value="design-software" class="mr-2 accent-tracker-blue">
+                                            Integrated with design software
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="radio" name="artworkManagement" value="artwork-system" class="mr-2 accent-tracker-blue">
+                                            Dedicated artwork management system
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-3">What production challenges do you face? (Select all that apply)</label>
+                                    <div class="space-y-2">
+                                        <label class="flex items-center">
+                                            <input type="checkbox" name="productionChallenges" value="job-conflicts" class="mr-2 accent-tracker-red">
+                                            Double-booked jobs or scheduling conflicts
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="checkbox" name="productionChallenges" value="rush-jobs" class="mr-2 accent-tracker-red">
+                                            Difficulty accommodating rush jobs
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="checkbox" name="productionChallenges" value="artwork-delays" class="mr-2 accent-tracker-red">
+                                            Artwork approval delays
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="checkbox" name="productionChallenges" value="capacity-planning" class="mr-2 accent-tracker-red">
+                                            Difficulty planning production capacity
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="checkbox" name="productionChallenges" value="quality-issues" class="mr-2 accent-tracker-red">
+                                            Quality control and rework issues
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Invoicing & Financial Management -->
+                        <section class="assessment-section mb-8" data-section="invoicing">
+                            <h2 class="text-2xl font-semibold mb-6 text-tracker-gray border-b border-gray-200 pb-2">
+                                <i class="fas fa-file-invoice-dollar text-tracker-orange mr-2"></i>
+                                Invoicing & Financial Management
+                            </h2>
+                            
+                            <div class="space-y-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-3">How do you currently handle invoicing?</label>
+                                    <div class="space-y-2">
+                                        <label class="flex items-center">
+                                            <input type="radio" name="invoicingMethod" value="manual" class="mr-2 accent-tracker-blue">
+                                            Manual invoice creation (Word/Excel)
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="radio" name="invoicingMethod" value="accounting-software" class="mr-2 accent-tracker-blue">
+                                            Accounting software (QuickBooks, Xero)
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="radio" name="invoicingMethod" value="integrated-billing" class="mr-2 accent-tracker-blue">
+                                            Integrated with order management
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="radio" name="invoicingMethod" value="third-party" class="mr-2 accent-tracker-blue">
+                                            Third-party invoicing service
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-3">How do you track shipping and dispatch?</label>
+                                    <div class="space-y-2">
+                                        <label class="flex items-center">
+                                            <input type="radio" name="shippingTracking" value="manual-log" class="mr-2 accent-tracker-blue">
+                                            Manual shipping log
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="radio" name="shippingTracking" value="carrier-websites" class="mr-2 accent-tracker-blue">
+                                            Track through carrier websites
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="radio" name="shippingTracking" value="shipping-software" class="mr-2 accent-tracker-blue">
+                                            Dedicated shipping software
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="radio" name="shippingTracking" value="integrated-shipping" class="mr-2 accent-tracker-blue">
+                                            Integrated with order management
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="radio" name="shippingTracking" value="no-tracking" class="mr-2 accent-tracker-blue">
+                                            No formal shipping tracking
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-3">What financial/administrative challenges do you face? (Select all that apply)</label>
+                                    <div class="space-y-2">
+                                        <label class="flex items-center">
+                                            <input type="checkbox" name="financialChallenges" value="late-invoicing" class="mr-2 accent-tracker-red">
+                                            Delayed invoicing after job completion
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="checkbox" name="financialChallenges" value="payment-tracking" class="mr-2 accent-tracker-red">
+                                            Difficulty tracking payments
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="checkbox" name="financialChallenges" value="pricing-errors" class="mr-2 accent-tracker-red">
+                                            Pricing errors or inconsistencies
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="checkbox" name="financialChallenges" value="shipping-delays" class="mr-2 accent-tracker-red">
+                                            Shipping delays or lost packages
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="checkbox" name="financialChallenges" value="report-generation" class="mr-2 accent-tracker-red">
+                                            Difficulty generating financial reports
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Supplier & Purchase Order Management -->
+                        <section class="assessment-section mb-8" data-section="suppliers">
+                            <h2 class="text-2xl font-semibold mb-6 text-tracker-gray border-b border-gray-200 pb-2">
+                                <i class="fas fa-truck text-tracker-blue mr-2"></i>
+                                Supplier & Purchase Order Management
+                            </h2>
+                            
+                            <div class="space-y-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-3">How do you manage purchase orders with suppliers?</label>
+                                    <div class="space-y-2">
+                                        <label class="flex items-center">
+                                            <input type="radio" name="purchaseOrderMethod" value="phone-email" class="mr-2 accent-tracker-blue">
+                                            Phone calls and emails
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="radio" name="purchaseOrderMethod" value="manual-forms" class="mr-2 accent-tracker-blue">
+                                            Manual purchase order forms
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="radio" name="purchaseOrderMethod" value="supplier-portals" class="mr-2 accent-tracker-blue">
+                                            Supplier online portals
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="radio" name="purchaseOrderMethod" value="integrated-system" class="mr-2 accent-tracker-blue">
+                                            Integrated purchase order system
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="radio" name="purchaseOrderMethod" value="no-formal-process" class="mr-2 accent-tracker-blue">
+                                            No formal purchase order process
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-3">What supplier/procurement challenges do you face? (Select all that apply)</label>
+                                    <div class="space-y-2">
+                                        <label class="flex items-center">
+                                            <input type="checkbox" name="supplierChallenges" value="delivery-delays" class="mr-2 accent-tracker-red">
+                                            Supplier delivery delays
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="checkbox" name="supplierChallenges" value="quality-issues" class="mr-2 accent-tracker-red">
+                                            Inconsistent product quality
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="checkbox" name="supplierChallenges" value="pricing-changes" class="mr-2 accent-tracker-red">
+                                            Unexpected pricing changes
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="checkbox" name="supplierChallenges" value="minimum-orders" class="mr-2 accent-tracker-red">
+                                            High minimum order requirements
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="checkbox" name="supplierChallenges" value="communication" class="mr-2 accent-tracker-red">
+                                            Poor supplier communication
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- CRM & Integration Assessment -->
+                        <section class="assessment-section mb-8" data-section="integration">
+                            <h2 class="text-2xl font-semibold mb-6 text-tracker-gray border-b border-gray-200 pb-2">
+                                <i class="fas fa-link text-tracker-blue mr-2"></i>
+                                CRM & System Integration
+                            </h2>
+                            
+                            <div class="space-y-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-3">Do you currently use any CRM or customer management system?</label>
+                                    <div class="space-y-2">
+                                        <label class="flex items-center">
+                                            <input type="radio" name="crmUsage" value="no-crm" class="mr-2 accent-tracker-blue">
+                                            No CRM system
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="radio" name="crmUsage" value="spreadsheet-crm" class="mr-2 accent-tracker-blue">
+                                            Spreadsheet-based customer tracking
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="radio" name="crmUsage" value="basic-crm" class="mr-2 accent-tracker-blue">
+                                            Basic CRM software
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="radio" name="crmUsage" value="advanced-crm" class="mr-2 accent-tracker-blue">
+                                            Advanced CRM with integrations
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-3">Which business systems would you want Tracker to integrate with? (Select all that apply)</label>
+                                    <div class="space-y-2">
+                                        <label class="flex items-center">
+                                            <input type="checkbox" name="integrationNeeds" value="accounting" class="mr-2 accent-tracker-blue">
+                                            Accounting software (QuickBooks, Xero)
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="checkbox" name="integrationNeeds" value="crm" class="mr-2 accent-tracker-blue">
+                                            CRM systems
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="checkbox" name="integrationNeeds" value="ecommerce" class="mr-2 accent-tracker-blue">
+                                            E-commerce platforms
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="checkbox" name="integrationNeeds" value="email-marketing" class="mr-2 accent-tracker-blue">
+                                            Email marketing tools
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="checkbox" name="integrationNeeds" value="design-software" class="mr-2 accent-tracker-blue">
+                                            Design software
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-3">How important is mobile access for your team?</label>
+                                    <div class="space-y-2">
+                                        <label class="flex items-center">
+                                            <input type="radio" name="mobileImportance" value="critical" class="mr-2 accent-tracker-blue">
+                                            Critical - Need mobile app functionality
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="radio" name="mobileImportance" value="important" class="mr-2 accent-tracker-blue">
+                                            Important - Mobile-responsive web access needed
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="radio" name="mobileImportance" value="nice-to-have" class="mr-2 accent-tracker-blue">
+                                            Nice to have but not essential
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="radio" name="mobileImportance" value="not-needed" class="mr-2 accent-tracker-blue">
+                                            Not needed - Desktop only is fine
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Continue with other sections... -->
+                        <!-- Action Buttons -->
+                        <div class="flex flex-wrap gap-4 pt-6 border-t border-gray-200">
+                            <button type="button" id="generateReport" class="bg-tracker-blue hover:bg-tracker-navy text-white px-6 py-3 rounded-md font-medium transition-colors flex items-center">
+                                <i class="fas fa-chart-bar mr-2"></i>
+                                Generate Discovery Report
+                            </button>
+                            <button type="button" id="saveAssessment" class="bg-tracker-green hover:bg-green-700 text-white px-6 py-3 rounded-md font-medium transition-colors flex items-center">
+                                <i class="fas fa-save mr-2"></i>
+                                Save Assessment
+                            </button>
+                            <button type="button" id="contactTracker" class="bg-tracker-orange hover:bg-yellow-600 text-white px-6 py-3 rounded-md font-medium transition-colors flex items-center">
+                                <i class="fas fa-envelope mr-2"></i>
+                                Contact Tracker Team
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Sidebar -->
+            <div class="space-y-6">
+                <!-- Fit Score Card -->
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-lg font-semibold mb-4 text-tracker-gray">
+                        <i class="fas fa-bullseye text-tracker-green mr-2"></i>
+                        Tracker Fit Score
+                    </h3>
+                    <div class="text-center">
+                        <div class="relative inline-block">
+                            <canvas id="fitScoreChart" width="150" height="150"></canvas>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="text-center">
+                                    <div id="fitScoreValue" class="text-2xl font-bold text-tracker-blue">0%</div>
+                                    <div class="text-xs text-gray-500">Fit Score</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="fitScoreLabel" class="mt-4 px-3 py-1 rounded-full text-sm font-medium bg-gray-100 text-gray-600">
+                            Complete assessment for score
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Quick Insights -->
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-lg font-semibold mb-4 text-tracker-gray">
+                        <i class="fas fa-lightbulb text-tracker-orange mr-2"></i>
+                        Discovery Insights
+                    </h3>
+                    <div id="quickInsights" class="space-y-3">
+                        <p class="text-gray-500 text-sm">Complete the assessment to see personalized insights about your workflow optimization opportunities.</p>
+                    </div>
+                </div>
+                
+                <!-- Workflow Categories -->
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-lg font-semibold mb-4 text-tracker-gray">Assessment Progress</h3>
+                    <div class="space-y-4">
+                        <div class="workflow-category" data-category="business">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm font-medium">Business Info</span>
+                                <span class="workflow-score text-sm text-tracker-blue">0%</span>
+                            </div>
+                            <div class="bg-gray-200 rounded-full h-2">
+                                <div class="workflow-progress bg-tracker-blue h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="workflow-category" data-category="orders">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm font-medium">Order Management</span>
+                                <span class="workflow-score text-sm text-tracker-blue">0%</span>
+                            </div>
+                            <div class="bg-gray-200 rounded-full h-2">
+                                <div class="workflow-progress bg-tracker-green h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="workflow-category" data-category="inventory">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm font-medium">Inventory</span>
+                                <span class="workflow-score text-sm text-tracker-blue">0%</span>
+                            </div>
+                            <div class="bg-gray-200 rounded-full h-2">
+                                <div class="workflow-progress bg-tracker-orange h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="workflow-category" data-category="production">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm font-medium">Production</span>
+                                <span class="workflow-score text-sm text-tracker-blue">0%</span>
+                            </div>
+                            <div class="bg-gray-200 rounded-full h-2">
+                                <div class="workflow-progress bg-tracker-green h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="workflow-category" data-category="invoicing">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm font-medium">Invoicing</span>
+                                <span class="workflow-score text-sm text-tracker-blue">0%</span>
+                            </div>
+                            <div class="bg-gray-200 rounded-full h-2">
+                                <div class="workflow-progress bg-tracker-orange h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="workflow-category" data-category="integration">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm font-medium">Integration</span>
+                                <span class="workflow-score text-sm text-tracker-blue">0%</span>
+                            </div>
+                            <div class="bg-gray-200 rounded-full h-2">
+                                <div class="workflow-progress bg-tracker-blue h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Report Modal -->
+    <div id="reportModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-lg shadow-xl max-w-4xl max-h-[90vh] overflow-y-auto m-4">
+            <div class="sticky top-0 bg-white border-b px-6 py-4 flex justify-between items-center">
+                <h3 class="text-xl font-semibold text-tracker-gray">Tracker Discovery Report</h3>
+                <button id="closeModal" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <div id="reportContent" class="p-6">
+                <!-- Report content will be generated here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/tracker-assessment.js"></script>
+</body>
+</html>

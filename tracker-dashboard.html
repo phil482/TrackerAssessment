@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tracker - Discovery Assessment Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="css/tracker-style.css">
+    
+    <!-- Custom Tracker Color Scheme -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'tracker-blue': '#1e40af',
+                        'tracker-navy': '#1e3a8a',
+                        'tracker-green': '#10b981',
+                        'tracker-orange': '#f59e0b',
+                        'tracker-red': '#ef4444',
+                        'tracker-gray': '#374151'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-tracker-navy to-tracker-blue text-white py-6 shadow-lg">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                    <div class="bg-white bg-opacity-20 p-2 rounded-lg mr-4">
+                        <i class="fas fa-industry text-2xl text-tracker-green"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-3xl font-bold">
+                            <i class="fas fa-chart-line mr-3"></i>
+                            Assessment Dashboard
+                        </h1>
+                        <p class="text-blue-100 mt-1">Manage and analyze business discovery assessments</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <a href="tracker-assessment.html" class="bg-white text-tracker-blue px-4 py-2 rounded-md font-medium hover:bg-blue-50 transition-colors">
+                        <i class="fas fa-plus mr-2"></i>
+                        New Assessment
+                    </a>
+                    <div class="text-right">
+                        <p class="text-blue-100 text-sm">Powered by</p>
+                        <p class="text-white font-bold text-lg">Tracker</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container mx-auto px-4 py-8">
+        <!-- Summary Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-6 mb-8">
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-clipboard-list text-3xl text-tracker-blue"></i>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-600">Total Assessments</p>
+                        <p id="totalAssessments" class="text-2xl font-bold text-tracker-gray">-</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-star text-3xl text-tracker-green"></i>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-600">High Fit Prospects</p>
+                        <p id="highFitCount" class="text-2xl font-bold text-tracker-green">-</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-chart-bar text-3xl text-tracker-orange"></i>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-600">Average Fit Score</p>
+                        <p id="averageFitScore" class="text-2xl font-bold text-tracker-orange">-%</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-clock text-3xl text-tracker-blue"></i>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-600">This Week</p>
+                        <p id="thisWeekCount" class="text-2xl font-bold text-tracker-blue">-</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-fire text-3xl text-tracker-red"></i>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-600">Urgent Follow-ups</p>
+                        <p id="urgentCount" class="text-2xl font-bold text-tracker-red">-</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filters and Search -->
+        <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+            <div class="flex flex-wrap gap-4 items-center">
+                <div class="flex-1 min-w-64">
+                    <label for="searchInput" class="block text-sm font-medium text-gray-700 mb-2">Search Assessments</label>
+                    <input type="text" id="searchInput" placeholder="Search by company name, contact, or business type..." 
+                           class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tracker-blue">
+                </div>
+                
+                <div>
+                    <label for="qualificationFilter" class="block text-sm font-medium text-gray-700 mb-2">Qualification Status</label>
+                    <select id="qualificationFilter" class="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tracker-blue">
+                        <option value="">All Statuses</option>
+                        <option value="high_fit">High Fit</option>
+                        <option value="medium_fit">Medium Fit</option>
+                        <option value="low_fit">Low Fit</option>
+                        <option value="not_qualified">Not Qualified</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label for="businessTypeFilter" class="block text-sm font-medium text-gray-700 mb-2">Business Type</label>
+                    <select id="businessTypeFilter" class="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tracker-blue">
+                        <option value="">All Types</option>
+                        <option value="embroidery">Embroidery</option>
+                        <option value="screenprinting">Screen Printing</option>
+                        <option value="dtf">Direct-to-Film (DTF)</option>
+                        <option value="mixed_services">Multi-Service</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label for="priorityFilter" class="block text-sm font-medium text-gray-700 mb-2">Priority</label>
+                    <select id="priorityFilter" class="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tracker-blue">
+                        <option value="">All Priorities</option>
+                        <option value="urgent">Urgent</option>
+                        <option value="high">High</option>
+                        <option value="medium">Medium</option>
+                        <option value="low">Low</option>
+                    </select>
+                </div>
+                
+                <div class="flex items-end">
+                    <button id="clearFilters" class="px-4 py-2 bg-gray-500 text-white rounded-md hover:bg-gray-600 transition-colors">
+                        <i class="fas fa-times mr-2"></i>
+                        Clear
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Assessment Table -->
+        <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+            <div class="px-6 py-4 border-b border-gray-200">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-lg font-semibold text-tracker-gray">Discovery Assessments</h3>
+                    <div class="flex gap-2">
+                        <button id="exportSelected" class="px-4 py-2 bg-tracker-green text-white rounded-md hover:bg-green-700 transition-colors" disabled>
+                            <i class="fas fa-download mr-2"></i>
+                            Export Selected
+                        </button>
+                        <button id="bulkActions" class="px-4 py-2 bg-tracker-orange text-white rounded-md hover:bg-yellow-600 transition-colors">
+                            <i class="fas fa-cog mr-2"></i>
+                            Bulk Actions
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                <input type="checkbox" id="selectAll" class="rounded border-gray-300">
+                            </th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100" data-sort="company_name">
+                                Company Name <i class="fas fa-sort ml-1"></i>
+                            </th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100" data-sort="contact_name">
+                                Contact <i class="fas fa-sort ml-1"></i>
+                            </th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100" data-sort="business_type">
+                                Business Type <i class="fas fa-sort ml-1"></i>
+                            </th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100" data-sort="tracker_fit_score">
+                                Fit Score <i class="fas fa-sort ml-1"></i>
+                            </th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100" data-sort="qualification_status">
+                                Status <i class="fas fa-sort ml-1"></i>
+                            </th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100" data-sort="priority_level">
+                                Priority <i class="fas fa-sort ml-1"></i>
+                            </th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100" data-sort="assessment_date">
+                                Date <i class="fas fa-sort ml-1"></i>
+                            </th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                Actions
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody id="assessmentTableBody" class="bg-white divide-y divide-gray-200">
+                        <!-- Table rows will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            <div class="px-6 py-4 border-t border-gray-200 bg-gray-50">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <span class="text-sm text-gray-700">Show</span>
+                        <select id="pageSize" class="mx-2 px-2 py-1 border border-gray-300 rounded text-sm">
+                            <option value="10">10</option>
+                            <option value="25">25</option>
+                            <option value="50">50</option>
+                            <option value="100">100</option>
+                        </select>
+                        <span class="text-sm text-gray-700">per page</span>
+                    </div>
+                    
+                    <div class="flex items-center gap-2">
+                        <span id="pageInfo" class="text-sm text-gray-700"></span>
+                        <button id="prevPage" class="px-3 py-1 border border-gray-300 rounded text-sm hover:bg-gray-100" disabled>
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button id="nextPage" class="px-3 py-1 border border-gray-300 rounded text-sm hover:bg-gray-100" disabled>
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Assessment Detail Modal -->
+    <div id="assessmentModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-lg shadow-xl max-w-6xl max-h-[90vh] overflow-y-auto m-4">
+            <div class="sticky top-0 bg-white border-b px-6 py-4 flex justify-between items-center">
+                <h3 class="text-xl font-semibold text-tracker-gray">Assessment Details</h3>
+                <button id="closeAssessmentModal" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <div id="assessmentModalContent" class="p-6">
+                <!-- Assessment details will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/tracker-dashboard.js"></script>
+</body>
+</html>
